@@ -1,0 +1,78 @@
+@import "tailwindcss";
+@import "@fontsource-variable/bricolage-grotesque";
+@import "@fontsource-variable/instrument-sans";
+
+/*
+ * Palette taken from the donation itself: red cells, straw coloured plasma,
+ * the blue of a vein, clear saline, and a deep aubergine ink.
+ */
+@theme {
+  --color-cell: #a50f30;
+  --color-cell-deep: #720a22;
+  --color-cell-wash: #fbe9ec;
+  --color-plasma: #f2c14e;
+  --color-plasma-wash: #fdf3d8;
+  --color-vein: #24598f;
+  --color-vein-wash: #e5eef7;
+  --color-ink: #25122c;
+  --color-ink-soft: #66566c;
+  --color-saline: #f2f5f6;
+  --color-line: #dbe1e4;
+  --color-leaf: #1c6b4a;
+  --color-leaf-wash: #e2f2ea;
+
+  --font-sans: "Instrument Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque Variable", var(--font-sans);
+}
+
+@layer base {
+  body {
+    @apply bg-saline text-ink font-sans antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display font-bold tracking-tight text-balance;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-vein);
+    outline-offset: 2px;
+  }
+}
+
+@utility shell {
+  width: min(100% - 2rem, 74rem);
+  margin-inline: auto;
+}
+
+@utility section-title {
+  @apply font-display text-3xl font-bold tracking-tight sm:text-4xl;
+}
+
+/* The torn edge between the two halves of a blood bag label. */
+@utility perforation {
+  background-image: linear-gradient(to bottom, var(--color-line) 55%, transparent 0);
+  background-size: 2px 10px;
+  width: 2px;
+}
+
+@keyframes flow {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+.flow-line {
+  stroke-dasharray: 8 4;
+  animation: flow 1s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

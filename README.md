@@ -41,6 +41,25 @@ The browser only talks to this app. `next.config.ts` forwards `/api/*` to the Ex
 
 Funding uses Stripe Checkout. After paying, Stripe sends the donor back to `/funding?session_id=...` and the page confirms the payment with the server. Test with card `4242 4242 4242 4242`.
 
+## npm packages
+
+| Package | Used for |
+|---|---|
+| `next` | App Router, routing and the `/api` proxy |
+| `react / react-dom` | User interface |
+| `typescript` | Type safety |
+| `tailwindcss / @tailwindcss/postcss / postcss` | Styling |
+| `better-auth` | Sign in, sessions and JWT for the API |
+| `react-hook-form / @hookform/resolvers / zod` | Forms and validation |
+| `@radix-ui/react-dialog / @radix-ui/react-dropdown-menu / @radix-ui/react-slot` | Accessible dialog, menu and button primitives (shadcn style) |
+| `class-variance-authority / clsx / tailwind-merge` | Component variants and class names |
+| `framer-motion` | Animations |
+| `recharts` | Dashboard charts |
+| `jspdf / jspdf-autotable` | PDF export of search results and requests |
+| `lucide-react / react-icons` | Icons |
+| `sonner` | Toast messages |
+| `@fontsource-variable/bricolage-grotesque / @fontsource-variable/instrument-sans` | Fonts |
+
 ## Deploy
 
 Works on Vercel. Set `API_URL` to your server address, and set the server's `CLIENT_URL` to this site's address.

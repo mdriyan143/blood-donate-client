@@ -3,7 +3,7 @@ import "./globals.css";
 import { Providers } from "./providers";
 
 export const metadata: Metadata = {
-  title: { default: "Raktosetu, find a blood donor near you", template: "%s | Raktosetu" },
+  title: { default: "LifePulse, find a blood donor near you", template: "%s | LifePulse" },
   description: "Find blood donors by group and location, post donation requests and give blood in Bangladesh.",
 };
 

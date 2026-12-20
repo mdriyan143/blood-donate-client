@@ -43,7 +43,7 @@ export function LoginForm({ next }: { next: string | null }) {
           <LogIn /> {isSubmitting ? "Logging in…" : "Log in"}
         </Button>
         <p className="text-sm text-ink-soft">
-          New to Raktosetu?{" "}
+          New to LifePulse?{" "}
           <Link href="/register" className="font-semibold text-cell underline">
             Create an account
           </Link>

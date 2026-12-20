@@ -32,7 +32,7 @@ export function DonorSearch() {
     try {
       await downloadTablePdf(
         tableRef.current,
-        "Raktosetu donor list",
+        "LifePulse donor list",
         `${bloodGroup} donors in ${upazila}, ${district}`,
         `donors-${bloodGroup.replace("+", "pos").replace("-", "neg")}-${upazila}.pdf`,
       );

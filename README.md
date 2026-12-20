@@ -1,6 +1,6 @@
-# Raktosetu Client
+# LifePulse Client
 
-Web app for Raktosetu, a blood donation platform for Bangladesh. Built with Next.js, Tailwind CSS and BetterAuth.
+Web app for LifePulse, a blood donation platform for Bangladesh. Built with Next.js, Tailwind CSS and BetterAuth.
 
 Server repo: [blood-donate-server](https://github.com/mdriyan143/blood-donate-server)
 

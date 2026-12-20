@@ -81,7 +81,7 @@ export function Footer() {
           </ul>
         </div>
       </div>
-      <p className="border-t border-white/10 py-5 text-center text-sm text-white/55">© {new Date().getFullYear()} Raktosetu</p>
+      <p className="border-t border-white/10 py-5 text-center text-sm text-white/55">© {new Date().getFullYear()} LifePulse</p>
     </footer>
   );
 }

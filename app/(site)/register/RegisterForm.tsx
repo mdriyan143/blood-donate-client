@@ -39,7 +39,7 @@ export function RegisterForm() {
       return;
     }
     await refresh();
-    toast.success("Account created. Welcome to Raktosetu.");
+    toast.success("Account created. Welcome to LifePulse.");
     router.replace("/dashboard");
   });
 

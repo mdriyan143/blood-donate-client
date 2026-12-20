@@ -2,7 +2,7 @@
   "name": "blood-donate-client",
   "version": "1.0.0",
   "private": true,
-  "description": "Raktosetu web app: find blood donors and manage donation requests in Bangladesh",
+  "description": "LifePulse web app: find blood donors and manage donation requests in Bangladesh",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

@@ -10,4 +10,4 @@ export const districts: { name: string; upazilas: string[] }[] = geo;
 export const upazilasOf = (district: string) => districts.find((d) => d.name === district)?.upazilas ?? [];
 
 export const CONTACT_PHONE = process.env.NEXT_PUBLIC_CONTACT_PHONE ?? "+880 1700-000000";
-export const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "hello@raktosetu.example";
+export const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "hello@LifePulse.example";

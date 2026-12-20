@@ -13,4 +13,4 @@ export function formatTime(value: string) {
   return `${hours % 12 || 12}:${String(minutes).padStart(2, "0")} ${hours < 12 ? "AM" : "PM"}`;
 }
 
-export const formatTaka = (amount: number) => `৳${new Intl.NumberFormat("en-IN").format(amount)}`;
+export const formatTaka = (amount: number) => `৳ ${new Intl.NumberFormat("en-IN").format(amount)}`;

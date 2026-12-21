@@ -1,65 +1,117 @@
-# LifePulse Client
+# LifePulse — Blood Donation Platform
 
-Web app for LifePulse, a blood donation platform for Bangladesh. Built with Next.js, Tailwind CSS and BetterAuth.
+LifePulse is a web-based blood donation platform designed to connect blood donors with people who need blood across Bangladesh. It provides a convenient way to find donors, manage donation requests, and support blood donation initiatives.
 
-Server repo: [blood-donate-server](https://github.com/mdriyan143/blood-donate-server)
+**Live Website:** https://lifepulse-mdriyan143.vercel.app
 
-## Run locally
-
-```bash
-npm install
-cp .env.example .env     # set API_URL to your running server
-npm run dev
-```
-
-Open http://localhost:3000. Scripts: `npm run dev`, `npm run build`, `npm start`.
-
-## Folders
-
-```
-app/            pages (public site and dashboard)
-components/     shared components
-hooks/          data fetching hook
-lib/            api helper, auth client, constants, types
-providers/      session provider
-data/           districts and upazilas
-proxy.ts        redirects visitors who are not signed in
-```
-
-## How it talks to the server
-
-The browser only talks to this app. `next.config.ts` forwards `/api/*` to the Express server (`API_URL`), so the login cookie stays first-party. For private routes the client gets a short-lived JWT from BetterAuth and sends it as a Bearer token.
+**Backend Repository:** https://github.com/mdriyan143/blood-donate-server
 
 ## Features
 
-- Guest: home, search donors, pending requests, contact form, chatbot
-- Donor: create, edit and delete requests, donate to a request, profile, funding with Stripe
-- Volunteer: see all requests and update their status
-- Admin: manage users and roles, read messages, dashboard charts
+- **User Authentication:** Secure registration, login, and session management.
+- **Donor Search:** Find blood donors using blood group, district, and upazila.
+- **Donation Requests:** Create, view, update, and manage blood donation requests.
+- **Donation Management:** Respond to donation requests and track donation progress.
+- **Role-Based Dashboard:** Dedicated dashboards for donors, volunteers, and administrators.
+- **User Management:** Manage user accounts, roles, and account status.
+- **Profile Management:** View and update personal information.
+- **Funding System:** Support the platform through Stripe-powered payments.
+- **AI Chatbot:** Get answers to general blood donation questions.
+- **PDF Export:** Download donor search results.
+- **Dashboard Analytics:** View donation statistics and activity charts.
+- **Responsive Interface:** Optimized for desktop, tablet, and mobile devices.
 
-## Funding
+## Technology Stack
 
-Funding uses Stripe Checkout. After paying, Stripe sends the donor back to `/funding?session_id=...` and the page confirms the payment with the server. Test with card `4242 4242 4242 4242`.
-
-## npm packages
-
-| Package | Used for |
+| Technology | Purpose |
 |---|---|
-| `next` | App Router, routing and the `/api` proxy |
-| `react / react-dom` | User interface |
-| `typescript` | Type safety |
-| `tailwindcss / @tailwindcss/postcss / postcss` | Styling |
-| `better-auth` | Sign in, sessions and JWT for the API |
-| `react-hook-form / @hookform/resolvers / zod` | Forms and validation |
-| `@radix-ui/react-dialog / @radix-ui/react-dropdown-menu / @radix-ui/react-slot` | Accessible dialog, menu and button primitives (shadcn style) |
-| `class-variance-authority / clsx / tailwind-merge` | Component variants and class names |
-| `framer-motion` | Animations |
-| `recharts` | Dashboard charts |
-| `jspdf / jspdf-autotable` | PDF export of search results and requests |
-| `lucide-react / react-icons` | Icons |
-| `sonner` | Toast messages |
-| `@fontsource-variable/bricolage-grotesque / @fontsource-variable/instrument-sans` | Fonts |
+| Next.js (App Router) | Frontend framework |
+| TypeScript | Type safety |
+| React | UI development |
+| Tailwind CSS | Styling |
+| Better Auth | Authentication |
+| React Hook Form | Form management |
+| Zod | Validation |
+| Framer Motion | Animations |
+| Recharts | Data visualization |
+| jsPDF | PDF generation |
+| Lucide React | Icons |
+| Sonner | Notifications |
 
-## Deploy
+## Getting Started
 
-Works on Vercel. Set `API_URL` to your server address, and set the server's `CLIENT_URL` to this site's address.
+### Prerequisites
+
+- Node.js
+- npm
+- Running LifePulse backend server
+
+### Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/mdriyan143/blood-donate-client.git
+cd blood-donate-client
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+### Environment Variables
+
+Create a `.env` file in the project root:
+
+```env
+API_URL=http://localhost:5000
+NEXT_PUBLIC_CONTACT_PHONE=your-contact-number
+NEXT_PUBLIC_CONTACT_EMAIL=your-contact-email
+```
+
+Configure the API URL to point to your running backend server.
+
+### Run Development Server
+
+```bash
+npm run dev
+```
+
+Open http://localhost:3000 in your browser.
+
+### Production Build
+
+```bash
+npm run build
+npm start
+```
+
+## Project Structure
+
+```text
+app/          Application pages and layouts
+components/   Reusable UI components
+data/         District and upazila data
+hooks/        Custom React hooks
+lib/          API helpers, auth, types and utilities
+providers/    Application providers
+public/       Static assets
+```
+
+## Deployment
+
+The frontend is deployed on Vercel.
+
+- Configure `API_URL` with the production backend address.
+- Configure the backend's `CLIENT_URL` with the frontend domain.
+- Add the required environment variables to the Vercel project settings.
+
+## Related Repository
+
+[LifePulse Server](https://github.com/mdriyan143/blood-donate-server)
+
+---
+
+LifePulse — Connecting people through the power of blood donation.

@@ -1,6 +1,6 @@
 # LifePulse — Blood Donation Platform
 
-LifePulse is a web-based blood donation platform designed to connect blood donors with people who need blood across Bangladesh. It provides a convenient way to find donors, manage donation requests, and support blood donation initiatives.
+LifePulse is a blood donation platform that connects donors with people who need blood. Donors can register, search for blood donors, and respond to donation requests. Volunteers help manage donation requests and update their statuses, while admin oversee users, manage platform activities, and monitor donations. The platform also includes donor search, funding, dashboard analytics, and an AI-powered chatbot to make blood donation easier and more accessible.
 
 **Live Website:** https://lifepulse-mdriyan143.vercel.app
 

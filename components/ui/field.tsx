@@ -1,4 +1,5 @@
-import { useId } from "react";
+import { useId, useState } from "react";
+import { Eye, EyeOff } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const control =
@@ -38,11 +39,32 @@ const describe = (id: string, error?: string, hint?: string) => ({
   "aria-describedby": error || hint ? `${id}-note` : undefined,
 });
 
-export function Input({ label, error, hint, className, ...props }: FieldProps & React.ComponentProps<"input">) {
+export function Input({ label, error, hint, className, type, ...props }: FieldProps & React.ComponentProps<"input">) {
   const id = useId();
+  const [shown, setShown] = useState(false);
+  const isPassword = type === "password";
   return (
     <Wrapper {...{ id, label, error, hint, className }}>
-      <input id={id} className={cn(control, "h-11")} {...describe(id, error, hint)} {...props} />
+      <div className="relative">
+        <input
+          id={id}
+          type={isPassword && shown ? "text" : type}
+          className={cn(control, "h-11", isPassword && "pr-11")}
+          {...describe(id, error, hint)}
+          {...props}
+        />
+        {isPassword && (
+          <button
+            type="button"
+            onClick={() => setShown((v) => !v)}
+            aria-label={shown ? "Hide password" : "Show password"}
+            aria-pressed={shown}
+            className="absolute inset-y-0 right-0 grid w-11 cursor-pointer place-items-center rounded-r-[10px] text-ink-soft hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-cell"
+          >
+            {shown ? <EyeOff size={18} /> : <Eye size={18} />}
+          </button>
+        )}
+      </div>
     </Wrapper>
   );
 }
